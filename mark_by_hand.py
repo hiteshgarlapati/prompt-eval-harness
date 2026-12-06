@@ -1,4 +1,4 @@
-﻿"""Step 3: YOU mark 25 replies by hand, so we can check the AI judge.
+"""Step 3: YOU mark 25 replies by hand, so we can check the AI judge.
 
 The script picks 25 graded replies (a mix of ones the judge passed and failed,
 from both models) and shows them one at a time. It does NOT show you the
@@ -67,7 +67,7 @@ def main():
 
     labelled = {}
     if os.path.exists(LABELS_FILE):
-        labelled = {row["item"]: row for row in csv.DictReader(open(LABELS_FILE, encoding="utf-8"))}
+        labelled = {row["item"]: row for row in csv.DictReader(open(LABELS_FILE, encoding="utf-8-sig"))}
     else:
         with open(LABELS_FILE, "w", newline="", encoding="utf-8") as f:
             csv.writer(f).writerow(["item", "human_verdict", "note"])

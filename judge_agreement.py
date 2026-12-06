@@ -1,4 +1,4 @@
-﻿"""Step 4: how often does the AI judge agree with your hand marks?
+"""Step 4: how often does the AI judge agree with your hand marks?
 
 Two numbers:
 - Agreement: % of the 25 where judge and human gave the same verdict.
@@ -24,7 +24,7 @@ def main():
     if not os.path.exists(labels_file):
         print("No hand marks yet. Run: python mark_by_hand.py")
         return
-    human = {r["item"]: r for r in csv.DictReader(open(labels_file, encoding="utf-8"))}
+    human = {r["item"]: r for r in csv.DictReader(open(labels_file, encoding="utf-8-sig"))}
     graded = {f"{r['model']}|{r['ticket_id']}|{r['run']}": r
               for r in read_jsonl(os.path.join(results_dir(), "graded.jsonl"))}
 

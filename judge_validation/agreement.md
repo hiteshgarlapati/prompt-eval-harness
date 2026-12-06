@@ -2,7 +2,7 @@
 
 Judge: **gemini-3.5-flash-lite** · items marked: **25**
 
-Who marked them: student: 1, Claude (AI assistant): 24
+Who marked them: student: 1, student (reviewed and confirmed a draft by Claude): 24
 
 - Agreement: **22/25 = 88%** (pass mark 80%: **MET**)
 - Cohen's kappa: **0.34**
