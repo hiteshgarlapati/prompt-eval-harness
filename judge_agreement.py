@@ -10,6 +10,7 @@ Writes judge_validation/agreement.md.
 import csv
 import json
 import os
+from collections import Counter
 
 from config import JUDGE, PASS_MARK
 from harness import read_jsonl, results_dir, utf8_console, validation_dir
@@ -47,9 +48,12 @@ def main():
 
     ok = po >= PASS_MARK["judge_agreement"]
     lines = [
-        "# AI judge vs my hand marking",
+        "# AI judge vs hand marking",
         "",
         f"Judge: **{JUDGE['label']}** · items marked: **{n}**",
+        "",
+        "Who marked them: " + ", ".join(f"{who}: {c}" for who, c in
+                                         Counter(h.get("marked_by") or "student" for h in human.values()).items()),
         "",
         f"- Agreement: **{agree}/{n} = {po:.0%}** (pass mark {PASS_MARK['judge_agreement']:.0%}: "
         f"**{'MET' if ok else 'NOT MET'}**)",
@@ -68,7 +72,7 @@ def main():
         lines.append("None.")
     for item, h, j, note, reason in dis:
         lines += [f"- **{item}**: human {h}, judge {j}.",
-                  f"  - My note: {note or '(none)'}",
+                  f"  - Marker's note: {note or '(none)'}",
                   f"  - Judge's reason: {reason}"]
     md = "\n".join(lines) + "\n"
     open(os.path.join(VAL_DIR, "agreement.md"), "w", encoding="utf-8").write(md)

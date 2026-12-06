@@ -161,7 +161,7 @@ def main():
     L += ["", "## 8. Can we trust the judge?", ""]
     if os.path.exists(agree_file):
         a = json.load(open(agree_file))
-        L.append(f"Judge agreed with my hand marks on **{a['agreement']:.0%}** of {a['n']} replies "
+        L.append(f"Judge agreed with the hand marks on **{a['agreement']:.0%}** of {a['n']} replies "
                  f"(Cohen's kappa {a['kappa']:.2f}). Pass mark {PASS_MARK['judge_agreement']:.0%}: "
                  f"**{'MET' if a['met'] else 'NOT MET'}**. Details: judge_validation/agreement.md")
     else:

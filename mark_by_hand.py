@@ -30,8 +30,9 @@ def make_sample(graded):
     rng = random.Random(42)  # fixed seed = the same sample every time
     judged = [r for r in graded if r["judge"].get("verdict") in ("PASS", "FAIL")]
     rng.shuffle(judged)
-    fails = [r for r in judged if r["judge"]["verdict"] == "FAIL"][:12]
-    passes = [r for r in judged if r["judge"]["verdict"] == "PASS"]
+    # Always include the hard cases: judge FAILs and runs where the two graders disagreed.
+    fails = [r for r in judged if r["judge"]["verdict"] == "FAIL" or r["rules"]["pass"] != (r["judge"]["verdict"] == "PASS")][:12]
+    passes = [r for r in judged if r not in fails]
     # Prefer one run per ticket+model so the sample covers more situations.
     seen, picked = set(), list(fails)
     for r in passes:
