@@ -1,0 +1,6 @@
+# Secrets: never commit API keys
+.env
+
+# Offline test output and Python cache
+results_mock/
+__pycache__/
