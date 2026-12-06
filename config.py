@@ -36,9 +36,9 @@ MODELS_UNDER_TEST = [
 # model grades its own answers (models tend to favour their own style).
 # temperature 0: we want the judge to be as consistent as possible.
 JUDGE = {
-    "label": "gemini-3.5-flash",
+    "label": "gemini-3.5-flash-lite",
     "provider": "gemini",
-    "model": "gemini-3.5-flash",
+    "model": "gemini-3.5-flash-lite",
     "temperature": 0,
     "max_tokens": 4096,
     "extra": {"reasoning_effort": "low"},
@@ -48,7 +48,7 @@ JUDGE = {
 #          "model": "llama-3.3-70b-versatile", "temperature": 0, "max_tokens": 1024}
 
 # Free tiers limit requests per minute. We wait at least this long between calls.
-MIN_SECONDS_BETWEEN_CALLS = {"groq": 2.5, "gemini": 7.0, "openrouter": 1.0}
+MIN_SECONDS_BETWEEN_CALLS = {"groq": 2.5, "gemini": 4.5, "openrouter": 1.0}
 
 # ---------------------------------------------------------------------------
 # PASS MARK: decided BEFORE running anything (see PASS_MARK.md for the reasons).

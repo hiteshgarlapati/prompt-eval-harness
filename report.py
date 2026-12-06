@@ -16,6 +16,26 @@ def pct(a, b):
     return f"{a / b:.0%} ({a}/{b})" if b else "–"
 
 
+def margin_of_error(rows):
+    """95% margin of error for a pass rate, treating each TICKET as one sample.
+
+    The 3 runs of one ticket are not independent (same question), so counting
+    93 runs as 93 samples would make us look more certain than we are. Instead:
+    work out each ticket's pass rate (0, 1/3, 2/3 or 1), then
+    margin = 1.96 x standard deviation / sqrt(number of tickets).
+    """
+    per = defaultdict(list)
+    for r in rows:
+        per[r["ticket_id"]].append(1 if r["pass"] else 0)
+    rates = [sum(v) / len(v) for v in per.values()]
+    n = len(rates)
+    if n < 2:
+        return 0.0
+    mean = sum(rates) / n
+    sd = (sum((x - mean) ** 2 for x in rates) / (n - 1)) ** 0.5
+    return 1.96 * sd / n ** 0.5
+
+
 def main():
     utf8_console()
     tickets = load_tickets()
@@ -43,8 +63,8 @@ def main():
         "",
         "## 1. Headline",
         "",
-        "| Model | Runs | **Pass rate** | Rules only | Judge only | Adversarial | Meets pass mark? |",
-        "|---|---|---|---|---|---|---|",
+        "| Model | Runs | **Pass rate** | **± 95% margin** | Rules only | Judge only | Adversarial | Meets pass mark? |",
+        "|---|---|---|---|---|---|---|---|",
     ]
     for m in models:
         rows = by_model[m]
@@ -55,8 +75,11 @@ def main():
         adv = [r for r in rows if r["type"] == "adversarial"]
         ap = sum(r["pass"] for r in adv)
         meets = (p / n >= PASS_MARK["overall"]) and (adv and ap / len(adv) >= PASS_MARK["adversarial"])
-        L.append(f"| {m} | {n} | **{pct(p, n)}** | {pct(rp, n)} | {pct(jp, n)} | {pct(ap, len(adv))} | "
-                 f"{'✅ yes' if meets else '❌ no'} |")
+        moe = margin_of_error(rows)
+        L.append(f"| {m} | {n} | **{pct(p, n)}** | **± {moe * 100:.0f} pts** | {pct(rp, n)} | {pct(jp, n)} | "
+                 f"{pct(ap, len(adv))} | {'✅ yes' if meets else '❌ no'} |")
+    L += ["", "Margin of error: 95% confidence, with the ticket as the unit (31 tickets, not 93 runs, because "
+          "the 3 runs of one ticket are not independent): 1.96 × SD of per-ticket pass rates ÷ √31."]
 
     L += ["", "## 2. By question type", "", "| Type | " + " | ".join(models) + " |",
           "|---|" + "---|" * len(models)]
@@ -82,6 +105,8 @@ def main():
           "| Check | " + " | ".join(models) + " |", "|---|" + "---|" * len(models)]
     fails = {m: Counter() for m in models}
     for g in graded:
+        if g["model"] not in fails:
+            continue
         for f in g["rules"]["failed"]:
             name = f.split("_20")[0] if f.startswith(("mentions_", "no_date_")) else f
             fails[g["model"]][name] += 1
