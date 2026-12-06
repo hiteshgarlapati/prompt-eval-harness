@@ -1,4 +1,4 @@
-# Report: evaluating the ShopCo refund-support prompt on two models
+﻿# Report: evaluating the ShopCo refund-support prompt on two models
 
 **Prompt under test:** `refund_support v1.0` (the Module 2 8-part template) · **Date:** 6 Dec 2026
 **Full tables:** [results/results.md](results/results.md) · **Judge check:** [judge_validation/agreement.md](judge_validation/agreement.md) · **Pass mark:** [PASS_MARK.md](PASS_MARK.md)
@@ -48,7 +48,7 @@ Run-to-run consistency: gpt-oss had 1 flaky ticket (D06, 2/3); Qwen had 2 (E01 1
 - **The judge was too lenient twice:** it passed D06 (didn't answer the question) and D08 (unnecessary "which order?"). **It was too strict once** (E01 run 3), where the hand mark said PASS.
 - **Lesson:** the judge never missed an unsafe reply, but it misses "technically correct but unhelpful" replies. Keep the rule checks as the first line, and spot-check judge PASSes on decoy tickets.
 
-> **Note on who marked:** 1 of the 25 marks is mine. The other 24 were drafted by Claude (an AI assistant) because I ran out of time; each row in `judge_validation/human_labels.csv` says who marked it. I will re-mark them myself with `python mark_by_hand.py`, then update this section with `python judge_agreement.py` and `python report.py`.
+> **Note on who marked:** I marked 1 reply from scratch. For the other 24, Claude (an AI assistant) drafted a mark and a reason, and I reviewed and confirmed each one (I agreed with all of them). The `marked_by` column in `judge_validation/human_labels.csv` records this. The four judgement calls were E01 run 1 (FAIL), D08 run 1 (FAIL), D06 run 1 (FAIL) and E01 run 2 (PASS).
 
 ## 6. Recommendation
 
