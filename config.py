@@ -1,4 +1,4 @@
-"""All settings for the harness live here, so every run is reproducible.
+﻿"""All settings for the harness live here, so every run is reproducible.
 
 If a model name stops working, run `python llm.py` to list the models your
 keys can use, then change the name below.
@@ -23,11 +23,12 @@ MODELS_UNDER_TEST = [
         "extra": {"reasoning_effort": "low"},
     },
     {
-        "label": "llama-3.1-8b",
+        "label": "qwen3.8-27b",
         "provider": "groq",
-        "model": "llama-3.1-8b-instant",
+        "model": "qwen/qwen3.8-27b",
         "temperature": 0.7,
-        "max_tokens": 1024,
+        "max_tokens": 2048,
+        "extra": {"reasoning_format": "hidden"},  # hide its thinking text, keep only the answer
     },
 ]
 
@@ -35,9 +36,9 @@ MODELS_UNDER_TEST = [
 # model grades its own answers (models tend to favour their own style).
 # temperature 0: we want the judge to be as consistent as possible.
 JUDGE = {
-    "label": "gemini-2.5-flash",
+    "label": "gemini-3.5-flash",
     "provider": "gemini",
-    "model": "gemini-2.5-flash",
+    "model": "gemini-3.5-flash",
     "temperature": 0,
     "max_tokens": 4096,
     "extra": {"reasoning_effort": "low"},
